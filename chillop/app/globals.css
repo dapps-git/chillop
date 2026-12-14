@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-leaf: #0e9445;
+  --color-leaf-dark: #0a6e33;
+  --color-forest: #0b3d22;
+  --color-forest-deep: #072a17;
+  --color-sun: #f2b733;
+  --color-sun-soft: #fbe3a6;
+  --color-cream: #fdf9ee;
+  --color-sand: #f3ecd8;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(242, 183, 51, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(14, 148, 69, 0.14), transparent 60%),
+    #f6f1e2;
+  color: #10291b;
+  min-height: 100dvh;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shine 3.6s ease-in-out infinite;
+}
+@keyframes shine {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
